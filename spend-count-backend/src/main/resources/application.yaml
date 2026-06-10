@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: spendcount
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/${DB_NAME:spendcount}?useSSL=true&requireSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+openai:
+  api:
+    key: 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
+  model: gpt-5.4-mini
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173,https://yellow-hill-0c3a76b0f.7.azurestaticapps.net
